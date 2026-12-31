@@ -183,24 +183,25 @@
     return '<section class="faixa" aria-label="Benefícios"><div class="faixa-trama" aria-hidden="true"></div><ul class="container faixa-lista">' + itens + "</ul></section>";
   }
 
-  /* 3. GALERIA — com setas para trocar de imagem ao clicar + fotos limpas + botão */
+  /* 3. GALERIA — carrossel horizontal animado com fotos uniformes */
   function galeria(ctx) {
     var g = ctx.S.galeria;
     var cards = g.itens.map(function (it) {
       return '<div class="galeria-card">' +
-        ph(it.imagem, { cls: "g-foto", zoom: true, caption: it.titulo, semTag: true, sizes: "(max-width: 768px) 80vw, 320px" }) +
+        ph(it.imagem, { cls: "g-foto", zoom: true, caption: it.titulo, semTag: true, sizes: "(max-width: 768px) 260px, 300px" }) +
         "</div>";
     }).join("");
 
     return '<section class="secao galeria" id="galeria" aria-labelledby="gal-t">' +
       '<div class="container">' +
       '<div class="cab rv">' + titulo(g.titulo, { sub: g.subtitulo }).replace("<h2", '<h2 id="gal-t"') + "</div>" +
-      '<div class="galeria-track-wrap" aria-label="Galeria de peças bordadas">' +
+      '</div>' +
+      '<div class="galeria-track-wrap" aria-label="Galeria de peças de Quilling">' +
       '<button class="gal-seta gal-seta-esq" data-gal-prev type="button" aria-label="Ver imagem anterior">' + ICON("esq") + '</button>' +
-      '<div class="galeria-track" data-gal-track>' + cards + "</div>" +
+      '<div class="galeria-track" data-gal-track>' + cards + cards + "</div>" +
       '<button class="gal-seta gal-seta-dir" data-gal-next type="button" aria-label="Ver próxima imagem">' + ICON("dir") + '</button>' +
       "</div>" +
-      "</div></section>";
+      "</section>";
   }
 
   /* 4. ATELIÊ EM CASA */
@@ -222,9 +223,9 @@
     if (!m || !m.itens || !m.itens.length) return "";
 
     var cards = m.itens.map(function (it, i) {
-      return '<div class="mosaico-card" data-idx="' + i + '">' +
+      return '<div class="mosaico-card' + (i === 0 ? ' ativo' : '') + '" data-idx="' + i + '">' +
         '<div class="mosaico-quadro">' +
-        ph(it.imagem, { cls: "mosaico-foto", zoom: true, caption: it.imagem.alt, sizes: "(max-width: 600px) 220px, (max-width: 900px) 250px, 280px" }) +
+        ph(it.imagem, { cls: "mosaico-foto", zoom: true, caption: it.imagem.alt, sizes: "(max-width: 600px) 280px, 340px" }) +
         '<div class="mosaico-moldura" aria-hidden="true">' +
         '<div class="mosaico-borda-ouro"></div>' +
         '<div class="mosaico-borda-rosa"></div>' +
@@ -238,25 +239,29 @@
 
     return '<section class="secao mosaico-secao fundo-creme" id="momentos-atelie" aria-labelledby="mos-t">' +
       '<style>' +
-      '#momentos-atelie .mosaico-track-wrap{position:relative;width:100%;overflow:hidden;padding:20px 0 32px;cursor:grab;user-select:none;-webkit-user-select:none}' +
-      '#momentos-atelie .mosaico-track{display:flex;gap:20px;width:max-content;animation:mosaico-deslizar 26s linear infinite;will-change:transform}' +
-      '@keyframes mosaico-deslizar{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}' +
-      '#momentos-atelie .mosaico-card{flex:0 0 220px;width:220px;transition:transform .4s cubic-bezier(0.16,1,0.3,1)}' +
-      '@media(min-width:600px){#momentos-atelie .mosaico-card{flex:0 0 250px;width:250px}#momentos-atelie .mosaico-track{gap:24px;animation-duration:28s}}' +
-      '@media(min-width:900px){#momentos-atelie .mosaico-card{flex:0 0 280px;width:280px}#momentos-atelie .mosaico-track{gap:28px;animation-duration:30s}}' +
-      '#momentos-atelie .mosaico-card:nth-child(even) .mosaico-quadro{animation:mosaico-flutuar 4.8s ease-in-out infinite alternate}' +
-      '#momentos-atelie .mosaico-card:nth-child(odd) .mosaico-quadro{animation:mosaico-flutuar 4.8s ease-in-out infinite alternate -2.4s}' +
-      '@keyframes mosaico-flutuar{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}' +
-      '#momentos-atelie .mosaico-card:hover{transform:translateY(-8px) scale(1.025);z-index:5}' +
-      '#momentos-atelie .mosaico-card:hover .mosaico-foto img{transform:scale(1.03)}' +
+      '#momentos-atelie .mosaico-carousel{position:relative;max-width:520px;margin:0 auto;padding:12px 56px 28px;display:flex;align-items:center;justify-content:center}' +
+      '#momentos-atelie .mosaico-track-wrap{width:100%;display:flex;justify-content:center}' +
+      '#momentos-atelie .mosaico-track{display:flex;justify-content:center;width:100%}' +
+      '#momentos-atelie .mosaico-card{display:none;width:280px;max-width:100%;margin:0 auto}' +
+      '#momentos-atelie .mosaico-card.ativo{display:block}' +
+      '#momentos-atelie .mosaico-quadro,#momentos-atelie .mosaico-card:nth-child(even) .mosaico-quadro,#momentos-atelie .mosaico-card:nth-child(odd) .mosaico-quadro{animation:none !important;transform:none !important}' +
+      '@media(min-width:600px){#momentos-atelie .mosaico-card{width:340px}}' +
+      '#momentos-atelie .mosaico-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid rgba(73,51,47,.15);background:rgba(255,249,243,.95);color:var(--marrom);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(73,51,47,.15);transition:transform .2s,background .2s}' +
+      '#momentos-atelie .mosaico-nav:hover{background:#fff;transform:translateY(-50%) scale(1.08)}' +
+      '#momentos-atelie .mosaico-prev{left:4px}' +
+      '#momentos-atelie .mosaico-next{right:4px}' +
       '</style>' +
       '<div class="container">' +
       '<div class="cab rv">' + titulo(m.titulo, { eyebrow: m.eyebrow, sub: m.subtitulo }).replace("<h2", '<h2 id="mos-t"') + '</div>' +
       '</div>' +
+      '<div class="mosaico-carousel">' +
+      '<button type="button" class="mosaico-nav mosaico-prev" aria-label="Imagem anterior" onclick="(function(b){var c=b.parentElement.querySelectorAll(\'.mosaico-card\'),i=[].findIndex.call(c,function(x){return x.classList.contains(\'ativo\')});c[i].classList.remove(\'ativo\');c[(i-1+c.length)%c.length].classList.add(\'ativo\')})(this)">&#10094;</button>' +
       '<div class="mosaico-track-wrap" aria-label="Carrossel de fotos do ateliê">' +
       '<div class="mosaico-track" data-mosaico-track>' +
-      cards + cards +
+      cards +
       '</div>' +
+      '</div>' +
+      '<button type="button" class="mosaico-nav mosaico-next" aria-label="Próxima imagem" onclick="(function(b){var c=b.parentElement.querySelectorAll(\'.mosaico-card\'),i=[].findIndex.call(c,function(x){return x.classList.contains(\'ativo\')});c[i].classList.remove(\'ativo\');c[(i+1)%c.length].classList.add(\'ativo\')})(this)">&#10095;</button>' +
       '</div>' +
       '</section>';
   }
@@ -276,7 +281,7 @@
       if (e.video.tipo === "youtube") {
         var id = (e.video.url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/) || [])[1] || e.video.url;
         video = '<div class="video rv"><button class="video-capa" data-youtube="' + esc(id) + '" aria-label="Assistir vídeo demonstrativo">' +
-          '<img src="' + esc(e.video.capa || "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg") + '" alt="Vídeo demonstrativo do Punch Needle" loading="lazy">' +
+          '<img src="' + esc(e.video.capa || "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg") + '" alt="Vídeo demonstrativo de Quilling" loading="lazy">' +
           '<span class="video-play">' + ICON("play") + "</span></button></div>";
       } else {
         video = '<div class="video rv"><video controls preload="none" playsinline' + (e.video.capa ? ' poster="' + esc(e.video.capa) + '"' : "") + '><source src="' + esc(e.video.url) + '" type="video/mp4"></video></div>';
@@ -429,7 +434,7 @@
     var vis = ctx.S.planos.itens;
     var desc = function (p) { return p.rotulo + " (" + preco(p.preco).texto + ") inclui: " + p.inclui.join(", ").toLowerCase() + "."; };
     ctx.calc.diferencaPlanos = vis.length > 1 ? vis.map(desc).join(" ") : "";
-    ctx.calc.entregaFormato = ctx.S.entregaFormato || "O treinamento traz aulas práticas demonstrativas mostrando o passo a passo com visão próxima das mãos, além de moldes e materiais em PDF para download.";
+    ctx.calc.entregaFormato = ctx.S.entregaFormato || "O treinamento traz aulas práticas demonstrativas mostrando o passo a passo com visão próxima das mãos, além de guias e materiais em PDF para download.";
 
     var itens = f.itens.map(function (q, i) {
       var r = preencher(ctx, q.r);
@@ -474,14 +479,11 @@
       atelie,       // 4. Seu ateliê em casa
       mosaicoAtelie,// 4.1 Carrossel horizontal contínuo com as 8 fotos em molduras elegantes
       etapas,       // 5. Como funciona a técnica (sem caixa de vídeo vazia)
-      antesDepois,  // 6. Antes e depois direto nas imagens (sem frases/botão)
-      mensagensAlunas, // 6.1 Prints de mensagens reais do WhatsApp das alunas
       modulos,      // 7. 4 módulos principais (sem os 2 cards extras e sem botão)
       bonus,        // 8. 4 capas de bônus 3D
       planos,       // 9. Os 2 planos comparados (sem tabela comparativo)
       seguranca,    // 10. Garantia 7 dias
-      faq,          // 11. FAQ acordeão
-      ctaFinal      // 12. Chamada final vinho/ouro
+      faq           // 11. FAQ acordeão
     ];
 
     var corpo = secoes.map(function (fn) { return fn(ctx); }).join("");

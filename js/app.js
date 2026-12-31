@@ -19,7 +19,7 @@
       var out = BR.renderPagina(S, modoURL);
       $("#app").innerHTML = out.html;
       if (out.pendencias.length && out.modo === "rascunho" && window.console) {
-        console.info("[Bordado Russo] " + out.pendencias.length + " pendências antes de publicar:", out.pendencias);
+        console.info("[Vivendo de Quilling] " + out.pendencias.length + " pendências antes de publicar:", out.pendencias);
       }
       if (pagina === "index") {
         document.title = S.seo.titulo;
@@ -33,7 +33,7 @@
   }
 
   function iniciar() {
-    revelar(); galeriaSetas(); whatsCarrossel(); mosaicoCarrossel(); carrosseis(); lightbox(); stickyCta(); checkout(); tilt(); videos(); rascunho(); pixel();
+    revelar(); galeriaSetas(); whatsCarrossel(); carrosseis(); lightbox(); stickyCta(); checkout(); tilt(); videos(); rascunho(); pixel();
     $$("[data-ano]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   }
 
@@ -231,29 +231,121 @@
 
 
 
-  /* ------------------- setas de navegação da galeria ----------------- */
+  /* ------------------- galeria com movimento contínuo e setas --------- */
   function galeriaSetas() {
+    var wrap = $(".galeria-track-wrap");
     var track = $("[data-gal-track]");
     var prev = $("[data-gal-prev]");
     var next = $("[data-gal-next]");
-    if (!track || !prev || !next) return;
+    if (!wrap || !track) return;
 
-    function step() {
-      var c = track.querySelector(".galeria-card");
-      return c ? (c.offsetWidth + 20) : 320;
+    var cards = $$(".galeria-card", track);
+    if (!cards.length) return;
+
+    track.style.animation = "none";
+    track.style.willChange = "transform";
+
+    var pos = 0;
+    var speed = 0.78;
+    var pausado = false;
+    var arrastando = false;
+    var startX = 0;
+    var currentX = 0;
+    var metade = 0;
+
+    function recalcular() {
+      var n = Math.floor(cards.length / 2);
+      if (n > 0 && cards[n] && cards[0]) {
+        metade = cards[n].offsetLeft - cards[0].offsetLeft;
+      }
+      if (!metade || metade < 100) {
+        metade = track.scrollWidth / 2;
+      }
+    }
+    recalcular();
+    window.addEventListener("resize", recalcular);
+    window.addEventListener("load", recalcular);
+
+    var ultimoTempo = null;
+    function frame(agora) {
+      if (!ultimoTempo) ultimoTempo = agora;
+      var delta = agora - ultimoTempo;
+      ultimoTempo = agora;
+      var fator = Math.min(delta / 16.67, 3);
+
+      if (!pausado && !arrastando) {
+        if (metade <= 0) recalcular();
+        if (metade > 0) {
+          pos += speed * fator;
+          if (pos >= metade) pos -= metade;
+          if (pos < 0) pos += metade;
+          track.style.transform = "translate3d(-" + pos.toFixed(2) + "px, 0, 0)";
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    track.addEventListener("mouseenter", function () { pausado = true; });
+    track.addEventListener("mouseleave", function () { if (!arrastando) pausado = false; });
+
+    function onStart(clientX) {
+      arrastando = true;
+      startX = clientX;
+      currentX = clientX;
+    }
+    function onMove(clientX) {
+      if (!arrastando) return;
+      var diff = currentX - clientX;
+      currentX = clientX;
+      pos += diff;
+      if (metade > 0) {
+        while (pos < 0) pos += metade;
+        while (pos >= metade) pos -= metade;
+      }
+      track.style.transform = "translate3d(-" + pos.toFixed(2) + "px, 0, 0)";
+    }
+    function onEnd() {
+      if (!arrastando) return;
+      arrastando = false;
+      setTimeout(function () { pausado = false; }, 350);
     }
 
-    prev.addEventListener("click", function () {
-      track.scrollBy({ left: -step(), behavior: "smooth" });
-    });
+    wrap.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches.length === 1) onStart(e.touches[0].clientX);
+    }, { passive: true });
+    wrap.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches.length === 1) onMove(e.touches[0].clientX);
+    }, { passive: true });
+    wrap.addEventListener("touchend", onEnd, { passive: true });
+    wrap.addEventListener("touchcancel", onEnd, { passive: true });
 
-    next.addEventListener("click", function () {
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 15) {
-        track.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        track.scrollBy({ left: step(), behavior: "smooth" });
-      }
-    });
+    function step() {
+      var c = cards[0];
+      return c ? (c.offsetWidth + 20) : 300;
+    }
+    if (prev) {
+      prev.addEventListener("click", function () {
+        pausado = true;
+        pos -= step();
+        if (metade > 0) {
+          while (pos < 0) pos += metade;
+        }
+        track.style.transform = "translate3d(-" + pos.toFixed(2) + "px, 0, 0)";
+        setTimeout(function () { pausado = false; }, 1200);
+      });
+    }
+    if (next) {
+      next.addEventListener("click", function () {
+        pausado = true;
+        pos += step();
+        if (metade > 0) {
+          while (pos >= metade) pos -= metade;
+        }
+        track.style.transform = "translate3d(-" + pos.toFixed(2) + "px, 0, 0)";
+        setTimeout(function () { pausado = false; }, 1200);
+      });
+    }
   }
 
   /* ------------------------- animações ao rolar ---------------------- */
@@ -427,7 +519,7 @@
       b.addEventListener("click", function () {
         var f = document.createElement("iframe");
         f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.getAttribute("data-youtube")) + "?autoplay=1&rel=0";
-        f.title = "Vídeo demonstrativo do Punch Needle"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+        f.title = "Vídeo demonstrativo de Vivendo de Quilling"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
         b.replaceWith(f);
       });
     });

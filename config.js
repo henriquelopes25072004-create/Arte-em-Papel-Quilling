@@ -30,7 +30,7 @@ window.SITE = {
     descricao:
       "Descubra como transformar simples tirinhas de papel em peças encantadoras e criar uma nova possibilidade de renda extra trabalhando de casa, mesmo sem saber desenhar ou ter experiência com artesanato.",
     urlCanonica: "",
-    imagemCompartilhamento: "assets/img/hero-artesa.jpg",
+    imagemCompartilhamento: "assets/img/hero-artesa.png",
     idioma: "pt-BR",
   },
 
