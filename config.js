@@ -1,22 +1,8 @@
 /* =====================================================================
-   VIVENDO DE BORDADO RUSSO — ARQUIVO ÚNICO DE CONFIGURAÇÃO
+   VIVENDO DE QUILLING — ARQUIVO ÚNICO DE CONFIGURAÇÃO
    ---------------------------------------------------------------------
    Edite SOMENTE este arquivo para trocar textos, preços, imagens,
    links de checkout, dados da instrutora, depoimentos e políticas.
-
-   MODOS
-   - "rascunho"  → mostra TODAS as seções, com marcações dos campos
-                   pendentes (use para revisar e preencher).
-   - "publicado" → esconde automaticamente tudo o que ainda não foi
-                   comprovado/produzido (instrutora sem dados, planos
-                   sem materiais prontos, depoimentos não autorizados,
-                   perguntas com informação faltando etc.).
-   Dica: acrescente ?publicado na URL para pré-visualizar a versão
-   pública sem alterar este arquivo (ou ?rascunho para o inverso).
-
-   CAMPOS {{chave}}: textos com {{...}} puxam valores deste arquivo.
-   Se o valor estiver vazio, o trecho fica marcado no rascunho e é
-   ocultado na versão publicada.
    ===================================================================== */
 
 /* Atalho para imagens: gera a versão grande e a versão leve (-sm). */
@@ -34,53 +20,53 @@ window.SITE = {
 
   /* ------------------------------------------------------------------ */
   produto: {
-    nome: "Vivendo de Bordado Russo",
-    complemento: "Punch Needle",
-    tecnica: "Bordado Russo",
+    nome: "Vivendo de Quilling",
+    complemento: "A Arte de Transformar Papel em Renda Extra",
+    tecnica: "Quilling",
   },
 
   seo: {
-    titulo: "Vivendo de Bordado Russo | Aprenda Punch Needle do Zero",
+    titulo: "Vivendo de Quilling | A Arte de Transformar Papel em Renda Extra",
     descricao:
-      "Descubra a técnica do Bordado Russo e aprenda a criar flores, quadros e peças decorativas em alto-relevo com orientações passo a passo.",
-    urlCanonica: "", // ex.: "https://www.seudominio.com.br/"
+      "Descubra como transformar simples tirinhas de papel em peças encantadoras e criar uma nova possibilidade de renda extra trabalhando de casa, mesmo sem saber desenhar ou ter experiência com artesanato.",
+    urlCanonica: "",
     imagemCompartilhamento: "assets/img/hero-artesa.jpg",
     idioma: "pt-BR",
   },
 
   /* ---------- DADOS REAIS (preencha — nada aqui é inventado) -------- */
   responsavel: {
-    nome: "", // nome completo ou razão social de quem vende
-    documento: "", // CPF ou CNPJ, se desejar exibir
-    endereco: "", // opcional
+    nome: "",
+    documento: "",
+    endereco: "",
   },
   suporte: {
-    email: "", // ex.: "contato@seudominio.com.br"
-    whatsapp: "", // opcional, ex.: "5511999999999" (apenas se o atendimento for real)
-    horario: "", // ex.: "segunda a sexta, das 9h às 18h"
+    email: "",
+    whatsapp: "",
+    horario: "",
   },
   plataforma: {
-    nome: "", // ex.: "Hotmart", "Kiwify", "Eduzz"...
-    formaAcesso: "", // ex.: "por e-mail, com login e senha para a área de membros"
-    prazoLiberacao: "", // ex.: "logo após a aprovação do pagamento" (cartão/Pix)
-    prazoAcesso: "", // ex.: "12 meses" ou "vitalício" (somente se configurado)
+    nome: "",
+    formaAcesso: "",
+    prazoLiberacao: "",
+    prazoAcesso: "",
   },
   pagamento: {
-    metodos: "", // ex.: "cartão de crédito, Pix e boleto"
-    parcelamento: "", // ex.: "em até 5x no cartão" (opcional)
+    metodos: "",
+    parcelamento: "",
   },
   garantia: {
-    diasArrependimento: 7, // prazo legal (art. 49 do CDC)
-    comoSolicitar: "", // ex.: "pela própria plataforma de compra ou pelo e-mail de suporte"
-    prazoEstorno: "", // ex.: "o estorno segue os prazos da operadora do cartão / Pix"
-    garantiaAdicional: "", // deixe vazio se não houver garantia além da legal
+    diasArrependimento: 7,
+    comoSolicitar: "",
+    prazoEstorno: "",
+    garantiaAdicional: "",
   },
   politicas: {
-    usoComercialMoldes: "", // ex.: "Os moldes podem ser usados para produzir peças para venda, mas não podem ser revendidos ou compartilhados."
-    dataAtualizacao: "", // ex.: "25/11/2026"
+    usoComercialMoldes: "",
+    dataAtualizacao: "",
   },
 
-  /* Meta Pixel — só é carregado após o consentimento do visitante */
+  /* Meta Pixel */
   metaPixel: {
     id: "1018255581167680",
     exigirConsentimento: false,
@@ -90,50 +76,45 @@ window.SITE = {
   /* 1. PRIMEIRA DOBRA                                                   */
   /* ================================================================== */
   hero: {
-    selo: "Descubra uma nova forma de criar decorações incríveis",
-    // Use [[rosa]]...[[/rosa]] e [[vinho]]...[[/vinho]] para destacar trechos.
+    selo: "Vivendo de Quilling — A Arte de Transformar Papel em Renda Extra",
     titulo:
-      "Domine o Bordado Russo, Transforme Fios e Tecidos em Peças de [[rosa]]Alto Valor[[/rosa]] e Lucre [[vinho]]Sem Sair de Casa![[/vinho]]",
+      "Conheça o Quilling, a Arte de Transformar Simples Tirinhas de Papel em Peças de [[rosa]]Encher os Olhos![[/rosa]]",
     subtitulo:
-      "Descubra como dominar essa arte do zero e criar peças com acabamento de luxo usando poucas ferramentas.",
+      "Aprenda a criar peças encantadoras e gerar renda extra em casa, mesmo sem experiência.",
     subtitulo2:
-      "Aprenda a técnica Punch Needle e explore a possibilidade de criar suas próprias peças para decorar, presentear ou oferecer para vender.",
+      "Uma técnica leve, relaxante e de baixo investimento inicial para você criar flores, borboletas, mandalas e quadros tridimensionais com as próprias mãos.",
     selos: [
-      "Passo a passo para iniciantes",
-      "Flores e texturas em alto-relevo",
-      "Aprenda no conforto de casa",
+      "Baixo investimento inicial",
+      "Relaxante e fácil de aprender",
+      "Produza no conforto de casa",
     ],
-    imagem: FOTO("hero-artesa", "Artesã de Bordado Russo segurando bastidor floral em tons rosados", false),
-    imagemDetalhe: FOTO("hero-detail", "Detalhe das laçadas em alto-relevo de uma flor em Bordado Russo"),
-    cartaoFlutuante: "Texturas macias em alto-relevo",
-    botao: "Quero aprender Bordado Russo",
-    microcopy: "Descubra como começar sua jornada criativa.",
+    imagem: { src: "assets/img/hero-artesa.png", sm: "assets/img/hero-artesa-sm.png", alt: "Artesã brasileira sorridente em seu ateliê em casa criando peças de Quilling", ilustrativa: false },
+    imagemDetalhe: FOTO("hero-detail", "Detalhe macro de espirais de papel coloridas formando um pavão e flores em Quilling 3D"),
+    cartaoFlutuante: "Espirais de papel que encantam em cada detalhe",
+    botao: "QUERO APRENDER QUILLING",
+    microcopy: "Comece hoje mesmo no seu ritmo, sem sair de casa.",
   },
 
   /* 2. FAIXA DE BENEFÍCIOS */
   beneficios: [
-    { icone: "flor", texto: "Aprenda uma técnica encantadora" },
-    { icone: "novelo", texto: "Crie texturas em alto-relevo" },
-    { icone: "casa", texto: "Decore sua casa" },
-    { icone: "moedas", texto: "Explore possibilidades de renda extra" },
+    { icone: "flor", texto: "Técnica relaxante e terapêutica" },
+    { icone: "espiral", texto: "Baixo investimento em materiais" },
+    { icone: "casa", texto: "Produza no conforto de casa" },
+    { icone: "moedas", texto: "Possibilidade de renda extra" },
   ],
 
   /* 3. GALERIA */
   galeria: {
-    titulo: "Peças que Encantam em [[rosa]]Cada Detalhe![[/rosa]] 🌸",
+    titulo: "Peças que Encantam em [[rosa]]Cada Espiral de Papel![[/rosa]] 🌸",
     subtitulo:
-      "Explore a beleza do Bordado Russo em flores, texturas e decorações cheias de personalidade.",
-    // ensinadoNoCurso: true → mostra o selo "Você aprenderá" (use SOMENTE
-    // para modelos que realmente estão no treinamento).
+      "Pavões, borboletas, flores 3D, mandalas e quadros feitos com tirinhas de papel.",
     itens: [
-      { titulo: "Quadros com flores em relevo", imagem: FOTO("gal-quadro-flores", "Quadro em bastidor com flores em alto-relevo"), ensinadoNoCurso: false },
-      { titulo: "Quadros botânicos", imagem: FOTO("gal-botanico", "Quadro botânico com folhagens em Punch Needle"), ensinadoNoCurso: false },
-      { titulo: "Almofadas texturizadas", imagem: FOTO("gal-almofada", "Almofada de linho com aplicação floral em Punch Needle"), ensinadoNoCurso: false },
-      { titulo: "Flores e folhagens", imagem: FOTO("gal-flores-folhagens", "Flores e folhas avulsas bordadas em Punch Needle"), ensinadoNoCurso: false },
-      { titulo: "Peças personalizadas", imagem: FOTO("gal-personalizada", "Bastidor personalizado com guirlanda de flores"), ensinadoNoCurso: false },
-      { titulo: "Bastidores decorativos", imagem: FOTO("gal-bastidores", "Conjunto de bastidores decorativos na parede"), ensinadoNoCurso: false },
-      { titulo: "Presentes artesanais", imagem: FOTO("gal-presente", "Bastidor bordado dentro de caixa de presente"), ensinadoNoCurso: false },
-      { titulo: "Composições para ambientes", imagem: FOTO("gal-ambiente", "Parede decorada com composição de peças em Punch Needle"), ensinadoNoCurso: false },
+      { titulo: "Borboleta em Espirais 3D", imagem: FOTO("gal-1", "Borboleta tridimensional em Quilling feita com espirais de papel em rosa antigo, dourado e verde sálvia"), ensinadoNoCurso: false },
+      { titulo: "Jardim de Flores em Relevo", imagem: FOTO("gal-2", "Quadro caixa alta com rosas e margaridas tridimensionais em Quilling"), ensinadoNoCurso: false },
+      { titulo: "Mandala de Papel Colorida", imagem: FOTO("gal-3", "Mandala simétrica em Quilling com espirais de papel em tons pastéis e dourado"), ensinadoNoCurso: false },
+      { titulo: "Quadro Personalizado Floral", imagem: FOTO("gal-4", "Quadro personalizado em Quilling com flores, borboletas e iniciais em relevo"), ensinadoNoCurso: false },
+      { titulo: "Pavão Colorido em Quilling", imagem: FOTO("antes-depois-3-final", "Quadro de pavão colorido em Quilling com espirais de papel detalhadas na cauda"), ensinadoNoCurso: false },
+      { titulo: "Coleção para Presentear e Vender", imagem: FOTO("renda-colecao", "Coleção de peças finalizadas em Quilling: quadros florais, cartões e mandalas"), ensinadoNoCurso: false },
     ],
   },
 
@@ -141,167 +122,129 @@ window.SITE = {
   atelie: {
     eyebrow: "Seu Ateliê em Casa 🌸",
     titulo:
-      "Transforme um Cantinho da Sua Casa em um [[vinho]]Ateliê de Bordado Russo![[/vinho]]",
+      "Transforme um Cantinho da Sua Casa em um [[vinho]]Ateliê de Quilling Acolhedor![[/vinho]]",
     paragrafos: [
-      "Imagine criar peças lindas com suas próprias mãos, escolhendo cores, desenhos e texturas para dar vida a cada projeto.",
-      "Com o Bordado Russo, você pode desenvolver quadros decorativos, flores em relevo e aplicações personalizadas que tornam cada criação especial.",
-      "O que começa como uma atividade criativa também pode abrir espaço para explorar novas oportunidades.",
+      "Com tirinhas de papel coloridas, um enrolador simples e cola, a mesa da sua casa se transforma em um espaço de paz e criação.",
+      "Enquanto você enrola cada espiral, a mente relaxa e você cria peças lindas para decorar, presentear ou vender.",
     ],
-    destaque: "Uma nova habilidade pode transformar a maneira como você cria, decora e presenteia.",
-    imagem: FOTO("atelie-artesa", "Artesã bordando com agulha de Punch Needle em um cantinho aconchegante"),
-    botao: "Quero começar meu ateliê",
+    destaque: "Uma arte delicada que acolhe a mente, realiza o coração e valoriza o seu tempo.",
+    imagem: { src: "assets/img/atelie-artesa.png", sm: "assets/img/atelie-artesa-sm.png", alt: "Cantinho criativo em casa com quadros de Quilling na parede e tirinhas de papel organizadas na mesa", ilustrativa: true },
+    botao: "QUERO APRENDER QUILLING",
   },
 
-  /* 4.1 NOVO CARROSSEL: ATELIÊ EM DETALHES */
+  /* 4.1 CARROSSEL: ATELIÊ EM DETALHES */
   mosaicoAtelie: {
     eyebrow: "",
-    titulo: "O Orgulho de Criar com as [[rosa]]Próprias Mãos![[/rosa]] 🌸",
-    subtitulo: "Veja pessoas exibindo seus lindos bordados!",
+    titulo: "O Orgulho de Criar com as [[rosa]]Próprias Mãos![[/rosa]] 🦋",
+    subtitulo: "Inspire-se com a beleza das espirais de papel ganhando vida em cada peça.",
     itens: [
-      { imagem: FOTO("carrossel-atelie-1", "Artesã de Bordado Russo bordando com agulha de Punch Needle", false) },
-      { imagem: FOTO("carrossel-atelie-2", "Peça de Bordado Russo em bastidor decorativo com flores rosadas", false) },
-      { imagem: FOTO("carrossel-atelie-3", "Artesã com bastidor de flores em alto-relevo no ateliê", false) },
-      { imagem: FOTO("carrossel-atelie-4", "Trabalho detalhado de Punch Needle com laçadas e fios em tons suaves", false) },
-      { imagem: FOTO("carrossel-atelie-5", "Cantinho do ateliê com bastidores bordados e novelos de lã", false) },
-      { imagem: FOTO("carrossel-atelie-6", "Composição floral bordada com textura macia e relevo marcante", false) },
-      { imagem: FOTO("carrossel-atelie-7", "Artesã compondo nova peça de decoração artesanal", false) },
-      { imagem: FOTO("carrossel-atelie-8", "Bastidor floral com acabamento delicado em Punch Needle", false) },
+      { imagem: FOTO("carrossel-atelie-1", "Peça artesanal de Quilling feita à mão", false) },
+      { imagem: FOTO("carrossel-atelie-2", "Detalhes em espirais de papel coloridas", false) },
+      { imagem: FOTO("carrossel-atelie-3", "Quadro tridimensional de Quilling", false) },
+      { imagem: FOTO("carrossel-atelie-4", "Flores e borboletas em Quilling", false) },
+      { imagem: FOTO("carrossel-atelie-5", "Obra de arte finalizada em Quilling", false) },
     ],
   },
 
   /* 5. COMO FUNCIONA A TÉCNICA */
   etapas: {
-    titulo: "Do primeiro ponto à sua [[rosa]]primeira peça decorativa![[/rosa]]",
+    titulo: "Das primeiras tirinhas à sua [[rosa]]primeira obra de arte![[/rosa]]",
     itens: [
-      { titulo: "Escolha dos materiais", texto: "Conheça a agulha de Punch Needle, os fios, o tecido adequado e os acessórios essenciais.", imagem: FOTO("etapa-materiais", "Agulhas de Punch Needle, novelos, tecido e bastidor") },
-      { titulo: "Primeiros pontos", texto: "Aprenda a preparar o tecido e fazer os movimentos básicos da técnica.", imagem: FOTO("etapa-pontos", "Mãos fazendo os primeiros pontos com a agulha de Punch Needle") },
-      { titulo: "Flores e texturas", texto: "Descubra como preencher desenhos, combinar cores e desenvolver efeitos em relevo.", imagem: FOTO("etapa-texturas", "Flor sendo preenchida com laçadas em relevo") },
-      { titulo: "Peça finalizada", texto: "Aprenda a finalizar seu trabalho e preparar uma peça para decorar, presentear ou fotografar.", imagem: FOTO("etapa-finalizada", "Quadro floral em Punch Needle finalizado") },
+      { titulo: "Tirinhas de papel", texto: "Conheça os tipos de papel, gramaturas, o enrolador de Quilling e a cola ideal para começar gastando muito pouco.", imagem: FOTO("antes-depois-1-materiais", "Tirinhas de papel coloridas, enrolador de Quilling, cola e pinça sobre mesa clara") },
+      { titulo: "Espirais modeladas", texto: "Aprenda a enrolar círculos fechados, espirais soltas, gotas, folhas e pétalas com os dedos de forma simples.", imagem: FOTO("antes-depois-2-processo", "Mãos modelando espirais de papel coloridas em formato de gota e folha") },
+      { titulo: "Montagem tridimensional", texto: "Combine as espirais modeladas para dar vida a flores, borboletas, pavões e mandalas cheias de profundidade.", imagem: FOTO("hero-detail", "Detalhe de montagem tridimensional em Quilling com espirais de papel") },
+      { titulo: "Obra de arte finalizada", texto: "Aprenda a colar na base, proteger sua peça, emoldurar e preparar um acabamento profissional para encantar ou vender.", imagem: FOTO("antes-depois-3-final", "Quadro finalizado de pavão em Quilling pronto para decorar ou vender") },
     ],
-    // Vídeo demonstrativo com mãos reais (opcional). tipo: "youtube" | "mp4"
     video: { tipo: "", url: "", capa: "" },
   },
 
-  /* 6. ANTES E DEPOIS */
+  /* 6. ANTES E DEPOIS (TRANSFORMAÇÃO) */
   antesDepois: {
-    titulo: "Olha a transformação que acontece com [[rosa]]alguns fios e criatividade![[/rosa]]",
-    // Marque true quando trocar pelas fotos REAIS de um mesmo projeto.
-    // Enquanto for false, a seção não aparece na versão publicada.
-    fotosReais: false,
+    titulo: "Veja a transformação: de [[rosa]]tirinhas de papel à obra de arte![[/rosa]]",
+    fotosReais: true,
     itens: [
-      { rotulo: "Antes", legenda: "Os materiais e o desenho marcado no tecido", imagem: FOTO("antes-depois-1-materiais", "Bastidor com desenho marcado, fios e agulha") },
-      { rotulo: "Durante", legenda: "A técnica sendo executada, ponto a ponto", imagem: FOTO("antes-depois-2-processo", "Bordado Russo sendo preenchido com a agulha") },
-      { rotulo: "Depois", legenda: "A peça pronta, macia e cheia de relevo", imagem: FOTO("antes-depois-3-final", "Peça de Bordado Russo finalizada") },
+      { rotulo: "1. Tirinhas de papel", legenda: "Tirinhas de papel coloridas, enrolador e cola simples", imagem: FOTO("antes-depois-1-materiais", "Tirinhas de papel para Quilling, enrolador, pinça e cola") },
+      { rotulo: "2. Espirais modeladas", legenda: "Espirais modeladas à mão em gotas, pétalas e círculos", imagem: FOTO("antes-depois-2-processo", "Mãos modelando espirais de papel coloridas para Quilling") },
+      { rotulo: "3. Obra de arte finalizada", legenda: "Obra de arte finalizada, emoldurada e cheia de relevo", imagem: FOTO("antes-depois-3-final", "Quadro finalizado de pavão colorido em Quilling") },
     ],
-    frase: "Cada projeto começa com um primeiro ponto. Com prática e orientação, você pode desenvolver suas próprias criações.",
-    botao: "Quero aprender essa técnica",
+    frase: "Tirinhas de papel → Espirais modeladas → Obra de arte finalizada. Cada detalhe nasce com calma e orientação passo a passo.",
+    botao: "QUERO APRENDER QUILLING",
   },
 
-  /* 6.1 MENSAGENS REAIS DE ALUNAS NO WHATSAPP */
+  /* 6.1 MENSAGENS */
   mensagensAlunas: {
-    titulo: "Veja o que nossas alunas estão [[rosa]]compartilhando[[/rosa]]",
-    subtitulo: "Mensagens reais de pessoas encantadas com o Bordado Russo.",
-    itens: [
-      {
-        imagem: {
-          src: "assets/img/whats-depoimento-1.png",
-          alt: "Mensagem de WhatsApp de aluna compartilhando sua experiência com o Bordado Russo"
-        }
-      },
-      {
-        imagem: {
-          src: "assets/img/whats-depoimento-2.png",
-          alt: "Mensagem de WhatsApp de aluna mostrando sua evolução e alegria com o bordado"
-        }
-      },
-      {
-        imagem: {
-          src: "assets/img/whats-depoimento-3.png",
-          alt: "Mensagem de WhatsApp de aluna elogiando as aulas e o aprendizado"
-        }
-      },
-      {
-        imagem: {
-          src: "assets/img/whats-depoimento-4.png",
-          alt: "Mensagem de WhatsApp de aluna celebrando sua primeira peça finalizada"
-        }
-      }
-    ]
+    titulo: "",
+    subtitulo: "",
+    itens: []
   },
 
-  /* 7. INSTRUTORA — não invente dados. A seção só é publicada quando
-        nome, foto, história e autorização estiverem preenchidos. */
+  /* 7. INSTRUTORA */
   instrutora: {
-    titulo: "Conheça quem vai te ensinar essa [[rosa]]arte encantadora[[/rosa]]",
-    autorizado: false, // true quando a instrutora aprovar textos e fotos
+    titulo: "",
+    autorizado: false,
     nome: "",
-    foto: null, // ex.: { src: "assets/img/instrutora.jpg", sm: "", alt: "Foto de ...", ilustrativa: false }
-    historia: [
-      // "Parágrafo 1 da história real com a técnica...",
-    ],
-    experiencia: [
-      // Somente fatos comprováveis, ex.: "Bordadeira desde 20XX", "Peças vendidas em feiras de ..."
-    ],
-    fotosPecas: [
-      // { src: "assets/img/peca-instrutora-1.jpg", sm: "", alt: "Peça criada por ...", ilustrativa: false },
-    ],
-    mensagem: "", // recado pessoal para iniciantes
-    instagram: "", // ex.: "@perfil"
+    foto: null,
+    historia: [],
+    experiencia: [],
+    fotosPecas: [],
+    mensagem: "",
+    instagram: "",
   },
 
-  /* 8. MÓDULOS — produzido: true apenas para aulas já gravadas/prontas */
+  /* 8. MÓDULOS */
   modulos: {
     eyebrow: "O que você vai aprender",
-    titulo: "Aprenda Bordado Russo [[vinho]]do Zero![[/vinho]] 🧶",
-    subtitulo: "Dos primeiros pontos às suas próprias peças decorativas.",
+    titulo: "Aprenda Quilling [[vinho]]Passo a Passo do Zero![[/vinho]] 🦋",
+    subtitulo: "Aulas organizadas com carinho para você evoluir no seu ritmo, mesmo sem nunca ter feito artesanato.",
     itens: [
-      { icone: "livro", titulo: "Conhecendo o Bordado Russo", aulas: ["Introdução ao Punch Needle", "Ferramentas e materiais", "Tipos de fios e tecidos", "Preparação do espaço"], produzido: false },
-      { icone: "agulha", titulo: "Primeiros pontos", aulas: ["Como preparar a agulha", "Tensionamento do tecido", "Movimentos básicos", "Como corrigir erros comuns"], produzido: false },
-      { icone: "flor", titulo: "Flores e relevos", aulas: ["Flores para iniciantes", "Folhas e desenhos botânicos", "Combinações de cores", "Criação de texturas"], produzido: false },
-      { icone: "bastidor", titulo: "Projetos decorativos", aulas: ["Quadros em bastidor", "Composições florais", "Aplicações em decoração", "Personalização de projetos"], produzido: false },
-      { icone: "tesoura", titulo: "Acabamento", aulas: ["Finalização das peças", "Cuidados com os materiais", "Apresentação dos projetos"], produzido: false },
-      { icone: "camera", titulo: "Possibilidades de venda", aulas: ["Fotografia de peças", "Cálculo de custos", "Precificação básica", "Divulgação no Instagram e WhatsApp"], produzido: false },
+      { icone: "livro", titulo: "Materiais e primeiros passos", aulas: ["Conhecendo o Quilling e seus materiais", "Tipos de papel, larguras e gramaturas", "Enrolador, pinça, cola e base de trabalho", "Como preparar seu cantinho em casa"], produzido: true },
+      { icone: "espiral", titulo: "Segredos das espirais", aulas: ["Círculo fechado e espiral solta", "Gota, olho, folha e pétala", "Coração, meia-lua e formas abertas", "Padronização de tamanho e firmeza"], produzido: true },
+      { icone: "flor", titulo: "Flores e jardins de papel", aulas: ["Margaridas, rosas e girassóis 3D", "Folhagens e galhos delicados", "Composição de buquês em relevo", "Harmonia de cores suaves e vibrantes"], produzido: true },
+      { icone: "borboleta", titulo: "Animais e borboletas", aulas: ["Borboletas tridimensionais coloridas", "Pavões com cauda em espirais", "Pássaros e pequenos animais", "Camadas para dar movimento e volume"], produzido: true },
+      { icone: "quadro", titulo: "Quadros personalizados", aulas: ["Nomes e iniciais decoradas", "Mandalas simétricas passo a passo", "Quadros para maternidade e família", "Cartões e lembrancinhas afetivas"], produzido: true },
+      { icone: "tesoura", titulo: "Acabamento profissional", aulas: ["Colagem limpa sem manchas", "Proteção e impermeabilização da peça", "Escolha da moldura e caixa alta", "Embalagem segura para entrega"], produzido: true },
+      { icone: "camera", titulo: "Como vender suas peças", aulas: ["Fotografia bonita usando o celular", "Como calcular custos e definir preços", "Divulgação acolhedora no WhatsApp", "Atendimento para encomendas personalizadas"], produzido: true },
     ],
   },
 
-  /* 9. BÔNUS — sem valores fictícios. planos: em quais planos está incluso */
+  /* 9. BÔNUS */
   bonus: {
-    titulo: "Seu aprendizado pode ir [[rosa]]muito além das aulas![[/rosa]]",
-    subtitulo: "Materiais complementares organizados para apoiar cada etapa da sua jornada criativa.",
+    titulo: "Bônus Especiais para [[rosa]]Acelerar Suas Criações![[/rosa]]",
+    subtitulo: "Materiais práticos inclusos no plano completo para você ter moldes, projetos e apoio na hora de vender.",
     itens: [
       {
-        titulo: "30 Moldes para Punch Needle",
-        descricao: "Coleção de desenhos originais para imprimir e utilizar nos projetos.",
+        titulo: "Quilling Gastando Pouco",
+        descricao: "Aprenda a escolher papéis, colas e ferramentas econômicas para começar sem gastar muito.",
         imagem: {
           src: "assets/img/bonus-livro-1.png",
           sm: "assets/img/bonus-livro-1-sm.png",
-          alt: "Capa do livro 30 Moldes para Punch Needle - Catálogo de Bordado Decorativo"
+          alt: "Quilling Gastando Pouco"
         },
         capa: "vinho",
+        icone: "moedas",
+        planos: ["completo"],
+        pronto: true
+      },
+      {
+        titulo: "Segredo das Cores Perfeitas",
+        descricao: "Combinações harmônicas de cores para deixar suas flores, borboletas e quadros ainda mais encantadores.",
+        imagem: {
+          src: "assets/img/bonus-livro-2.png",
+          sm: "assets/img/bonus-livro-2-sm.png",
+          alt: "Segredo das Cores Perfeitas"
+        },
+        capa: "rosa",
         icone: "flor",
         planos: ["completo"],
         pronto: true
       },
       {
-        titulo: "Guia de Materiais para Iniciantes",
-        descricao: "Orientações sobre ferramentas, tecidos e fios compatíveis.",
-        imagem: {
-          src: "assets/img/bonus-livro-2.png",
-          sm: "assets/img/bonus-livro-2-sm.png",
-          alt: "Capa do livro Guia de Materiais para Iniciantes"
-        },
-        capa: "rosa",
-        icone: "novelo",
-        planos: ["essencial", "completo"],
-        pronto: true
-      },
-      {
         titulo: "Calculadora de Precificação",
-        descricao: "Planilha para organizar os custos e ajudar a definir preços de peças artesanais.",
+        descricao: "Planilha simples para somar papel, cola, moldura e seu tempo, definindo um preço justo para suas peças.",
         imagem: {
           src: "assets/img/bonus-livro-3.png",
           sm: "assets/img/bonus-livro-3-sm.png",
-          alt: "Capa do livro Calculadora de Precificação Artesanal"
+          alt: "Calculadora de Precificação"
         },
         capa: "lavanda",
         icone: "calculadora",
@@ -309,12 +252,12 @@ window.SITE = {
         pronto: true
       },
       {
-        titulo: "Guia para Divulgar suas Criações",
-        descricao: "Dicas para fotografar, apresentar e divulgar peças nas redes sociais.",
+        titulo: "Guia de Vendas pelo WhatsApp",
+        descricao: "Dicas práticas de como apresentar suas fotos, responder clientes com carinho e fechar encomendas.",
         imagem: {
           src: "assets/img/bonus-livro-4.png",
           sm: "assets/img/bonus-livro-4-sm.png",
-          alt: "Capa do livro Guia para Divulgar suas Criações"
+          alt: "Guia de Vendas pelo WhatsApp"
         },
         capa: "creme",
         icone: "camera",
@@ -326,112 +269,111 @@ window.SITE = {
 
   /* 10. DEPOIMENTOS — somente reais e autorizados */
   depoimentos: {
-    titulo: "Veja as criações de quem [[rosa]]já começou a aprender![[/rosa]]",
-    itens: [
-      // { nome: "Primeiro nome", texto: "Depoimento real...", foto: { src: "assets/img/aluna-1.jpg", sm: "", alt: "Peça criada por ...", ilustrativa: false }, autorizado: true },
-    ],
+    titulo: "",
+    itens: [],
   },
 
   /* 11. OBJEÇÕES */
   objecoes: {
-    titulo: "Mas será que [[vinho]]eu consigo aprender?[[/vinho]]",
+    titulo: "Mas será que [[vinho]]eu consigo aprender Quilling?[[/vinho]]",
     itens: [
-      { icone: "agulha", titulo: "Nunca fiz bordado", texto: "Você começa conhecendo os materiais e os movimentos básicos da técnica." },
-      { icone: "lapis", titulo: "Não sei desenhar", texto: "É possível utilizar moldes para orientar os primeiros projetos." },
-      { icone: "casa", titulo: "Não tenho um ateliê", texto: "É possível iniciar com um espaço simples e os materiais adequados." },
-      { icone: "sacola", titulo: "Quero fazer peças para vender", texto: "O treinamento também pode incluir orientações de acabamento, apresentação e precificação, permitindo explorar possibilidades comerciais." },
+      { icone: "lapis", titulo: "Não sei desenhar", texto: "Você não precisa saber desenhar! Os moldes e as espirais prontas guiam cada forma com facilidade." },
+      { icone: "flor", titulo: "Nunca fiz artesanato", texto: "As aulas começam do zero absoluto, mostrando como segurar o enrolador e modelar cada tirinha de papel." },
+      { icone: "moedas", titulo: "Tenho pouco para investir", texto: "O Quilling é uma das técnicas mais econômicas: com papel, cola e um enrolador simples você já começa." },
+      { icone: "casa", titulo: "Quero fazer no meu tempo", texto: "Você assiste de casa, no celular ou computador, pausando e repetindo quantas vezes precisar." },
     ],
   },
 
   /* 12. RENDA EXTRA — sem promessas de ganhos */
   renda: {
-    titulo: "E se essa nova habilidade também abrisse portas para uma [[rosa]]renda extra?[[/rosa]]",
+    titulo: "Transforme seu tempo livre em [[rosa]]realização pessoal e renda extra[[/rosa]]",
     paragrafos: [
-      "Além de decorar sua própria casa e criar presentes personalizados, você pode explorar a possibilidade de oferecer peças artesanais para outras pessoas.",
-      "Imagine desenvolver sua coleção de quadros em bastidor, flores em relevo e aplicações decorativas.",
-      "Com prática, organização e divulgação, você pode estudar a demanda, calcular custos e começar a apresentar seus trabalhos.",
+      "Além de ser um momento só seu para relaxar e aliviar a mente, o Quilling permite criar quadros personalizados, lembrancinhas e cartões que encantam à primeira vista.",
+      "Por serem peças leves, delicadas e cheias de significado, muitas pessoas procuram quadros com nomes, flores e borboletas para presentear em aniversários, nascimentos e datas especiais.",
+      "Com os moldes, os projetos e a calculadora de precificação, você aprende a organizar seus custos e apresentar seu trabalho com confiança.",
     ],
     beneficios: [
-      "Possibilidade de produzir em casa.",
-      "Diferentes modelos para personalizar.",
-      "Peças artesanais para presentear ou comercializar.",
-      "Orientações básicas para precificação e divulgação, quando incluídas no curso.",
+      "Baixo investimento inicial em papel e ferramentas.",
+      "Peças leves, fáceis de guardar e enviar.",
+      "Ideal para produzir na mesa da sala ou cozinha.",
+      "Apoio prático para precificar e divulgar no WhatsApp.",
     ],
-    aviso: "Resultados financeiros dependem de fatores como prática, qualidade, custos, divulgação e demanda. Não há garantia de ganhos.",
-    imagem: FOTO("renda-colecao", "Coleção de peças em Punch Needle organizada como vitrine de ateliê"),
+    aviso: "Resultados financeiros dependem de prática, dedicação, qualidade das peças e divulgação. Não há garantia de ganhos.",
+    imagem: FOTO("renda-colecao", "Coleção de quadros florais, borboletas e mandalas em Quilling prontos para presentear ou vender"),
   },
 
-  /* 13. PLANOS — preços e conteúdos EDITÁVEIS (propostas de teste).
-         materiaisProntos: false → o plano NÃO aparece na versão publicada. */
+  /* 13. PLANOS */
   planos: {
     titulo: "Escolha o seu plano e [[rosa]]comece hoje mesmo[[/rosa]]",
-    subtitulo: "Dois caminhos para começar: escolha o que combina com o seu momento.",
+    subtitulo: "Dois caminhos acessíveis para você dar o primeiro passo no Quilling.",
     itens: [
       {
         id: "essencial",
         rotulo: "Plano Essencial",
-        nome: "Vivendo de Bordado Russo — Primeiros Passos",
+        nome: "Vivendo de Quilling Essencial",
         preco: 10.0,
-        descricao: "",
+        descricao: "Ideal para quem quer conhecer a técnica e fazer as primeiras espirais.",
         inclui: [
-          "Acesso Vitalício ao Conteúdo",
-          "Atualizações Semanais",
-          "Aprenda no seu ritmo",
+          "Apostila digital ilustrada",
+          "Acesso imediato após a compra",
+          "Garantia de 7 dias",
           "Suporte 24h no WhatsApp",
-          "Entrega Imediata por E-mail"
+          "Passo a passo para iniciantes"
         ],
-        botao: "Quero o Plano Essencial",
-        checkoutUrl: "https://pay.cakto.com.br/z9kjzod", // link exato do checkout deste plano
+        botao: "QUERO O PLANO ESSENCIAL",
+        checkoutUrl: "https://pay.cakto.com.br/5ujvg96",
         materiaisProntos: true,
         destaque: false,
       },
       {
         id: "completo",
-        rotulo: "Plano Completo",
-        nome: "Vivendo de Bordado Russo — Coleção Completa",
-        preco: 47.9,
-        descricao: "",
+        rotulo: "Opção Recomendada",
+        nome: "Vivendo de Quilling Completo",
+        preco: 35.9,
+        descricao: "Tudo o que você precisa para dominar flores, animais, quadros e vendas.",
         inclui: [
-          "Curso Completo Bordado Russo",
-          "Curso em video aula",
-          "Acesso Vitalício Flexível",
-          "Suporte Prioritário 24h no WhatsApp",
-          "Entrega Imediata por whatsapp",
-          "Garantia Incondicional de 7 Dias",
-          "comunidade whatsapp"
+          "Projetos passo a passo",
+          "Guia de Materiais e Ferramentas",
+          "Apostila ilustrada",
+          "+100 Moldes para imprimir",
+          "Quilling Gastando Pouco",
+          "Segredo das Cores Perfeitas",
+          "Calculadora de Precificação",
+          "Guia de Vendas pelo WhatsApp"
         ],
-        botao: "Quero o plano Completa",
-        checkoutUrl: "https://pay.cakto.com.br/pc7q2km",
+        botao: "QUERO O PLANO COMPLETO",
+        checkoutUrl: "https://pay.cakto.com.br/nyib7w7_1515557",
         materiaisProntos: true,
         destaque: true,
-        faixa: "Mais projetos e materiais complementares",
+        faixa: "Recomendado — Acesso Completo + Todos os Bônus",
       },
     ],
-    // Tabela comparativa: true = incluso, false = não incluso, ou um texto.
     comparativo: [
-      { item: "Fundamentos da técnica", essencial: true, completo: true },
-      { item: "Aulas básicas para iniciantes", essencial: true, completo: true },
-      { item: "Primeiros projetos florais", essencial: true, completo: true },
-      { item: "Guia de materiais", essencial: true, completo: true },
-      { item: "Moldes para imprimir", essencial: "10 moldes", completo: "30 moldes" },
-      { item: "Projetos decorativos adicionais", essencial: false, completo: true },
-      { item: "Aulas de acabamento", essencial: false, completo: true },
+      { item: "Materiais e primeiros passos", essencial: true, completo: true },
+      { item: "Segredos das espirais", essencial: true, completo: true },
+      { item: "Guia de fornecedores e materiais", essencial: true, completo: true },
+      { item: "Flores e jardins de papel", essencial: false, completo: true },
+      { item: "Animais e borboletas", essencial: false, completo: true },
+      { item: "Quadros personalizados", essencial: false, completo: true },
+      { item: "Acabamento profissional", essencial: false, completo: true },
+      { item: "Como vender suas peças", essencial: false, completo: true },
+      { item: "Biblioteca com 300 moldes de Quilling", essencial: false, completo: true },
+      { item: "50 projetos de peças para vender", essencial: false, completo: true },
       { item: "Calculadora de precificação", essencial: false, completo: true },
-      { item: "Guia de divulgação", essencial: false, completo: true },
-      { item: "Catálogo de ideias decorativas", essencial: false, completo: true },
+      { item: "Guia de vendas pelo WhatsApp", essencial: false, completo: true },
     ],
   },
 
   /* 14. GARANTIA E SEGURANÇA */
   seguranca: {
-    titulo: "Aprenda com [[rosa]]mais tranquilidade[[/rosa]]",
+    titulo: "Aprenda com [[rosa]]tranquilidade e garantia de 7 dias[[/rosa]]",
     textoLegal:
-      "Conforme o art. 49 do Código de Defesa do Consumidor, compras feitas pela internet podem ser canceladas em até {{garantia.diasArrependimento}} dias, contados da compra ou do recebimento do acesso, com devolução dos valores pagos.",
+      "Você tem 7 dias de garantia incondicional. Se não gostar, devolvemos 100% do seu dinheiro, sem burocracia.",
     cartoes: [
-      { icone: "escudo", titulo: "Reembolso", texto: "Para solicitar, faça o pedido {{garantia.comoSolicitar}}. {{garantia.prazoEstorno}}" },
-      { icone: "cartao", titulo: "Pagamento", texto: "Formas de pagamento disponíveis: {{pagamento.metodos}}." },
-      { icone: "play", titulo: "Acesso ao conteúdo", texto: "Após a confirmação do pagamento, o acesso é enviado {{plataforma.formaAcesso}}." },
-      { icone: "email", titulo: "Atendimento", texto: "Canal oficial de atendimento: {{suporte.email}}." },
+      { icone: "escudo", titulo: "Garantia de 7 dias", texto: "Experimente as aulas com calma. Se não gostar, devolvemos seu dinheiro integralmente em até 7 dias." },
+      { icone: "cartao", titulo: "Pagamento seguro", texto: "Compra protegida com acesso rápido após a confirmação do pagamento." },
+      { icone: "play", titulo: "Acesso imediato", texto: "Receba os dados de acesso diretamente no seu e-mail para começar quando quiser." },
+      { icone: "email", titulo: "Suporte acolhedor", texto: "Dúvidas sobre o acesso ou as aulas? Nossa equipe orienta você com atenção." },
     ],
   },
 
@@ -439,42 +381,38 @@ window.SITE = {
   entrega: {
     titulo: "Aprenda no seu ritmo, [[vinho]]no celular ou computador![[/vinho]]",
     texto:
-      "Após a confirmação do pagamento, você recebe o acesso ao treinamento pela plataforma {{plataforma.nome}}, {{plataforma.formaAcesso}}.",
-    recursos: ["Módulos organizados", "Aulas demonstrativas", "Materiais complementares", "PDFs para download", "Conteúdos disponíveis conforme o plano"],
+      "Após a confirmação do pagamento, você recebe o acesso ao treinamento por e-mail para assistir às aulas e baixar os moldes de onde estiver.",
+    recursos: ["Aulas passo a passo", "300 moldes para imprimir", "50 projetos práticos", "Calculadora de precificação", "Acesso no celular ou computador"],
   },
 
-  /* 16. PERGUNTAS FREQUENTES — use {{chaves}} para dados reais */
+  /* 16. PERGUNTAS FREQUENTES */
   faq: {
     titulo: "Perguntas [[rosa]]frequentes[[/rosa]]",
     itens: [
-      { p: "O que é Bordado Russo ou Punch Needle?", r: "É uma técnica de bordado feita com uma agulha especial, oca, que empurra o fio através do tecido. Do lado da frente, formam-se pequenas laçadas que criam uma textura macia e volumosa — o famoso efeito em alto-relevo usado em quadros, flores, almofadas e peças decorativas." },
-      { p: "Preciso saber bordar para começar?", r: "Não. A proposta do treinamento é começar do zero, apresentando os materiais, a preparação do tecido e os movimentos básicos antes dos primeiros projetos." },
-      { p: "Quais materiais vou precisar comprar?", r: "Basicamente: uma agulha de Punch Needle, tecido próprio para a técnica (como o monk's cloth), fios compatíveis com a agulha, um bastidor ou moldura que mantenha o tecido bem esticado e uma tesoura. O Guia de Materiais orienta suas escolhas." },
-      { p: "Consigo aprender utilizando o celular?", r: "Sim. O conteúdo é acessado pela plataforma {{plataforma.nome}}, que pode ser aberta no celular, tablet ou computador." },
-      { p: "O treinamento inclui videoaulas?", r: "{{entregaFormato}}" },
-      { p: "Qual a diferença entre o Plano Essencial e o Completo?", r: "{{diferencaPlanos}}" },
-      { p: "Posso utilizar minhas peças para vender?", r: "Sim. As peças que você produzir com as suas mãos podem ser oferecidas e vendidas. {{politicas.usoComercialMoldes}} Lembre-se: resultados de vendas dependem de prática, qualidade, divulgação e demanda, sem garantia de ganhos." },
-      { p: "Como funciona a entrega do conteúdo?", r: "Após a confirmação do pagamento, o acesso é enviado {{plataforma.formaAcesso}}. Prazo de liberação: {{plataforma.prazoLiberacao}}." },
-      { p: "Por quanto tempo terei acesso?", r: "O acesso fica disponível por {{plataforma.prazoAcesso}}." },
-      { p: "Como funciona a garantia?", r: "Você pode exercer o direito de arrependimento em até {{garantia.diasArrependimento}} dias após a compra, conforme o art. 49 do Código de Defesa do Consumidor. A solicitação é feita {{garantia.comoSolicitar}}." },
-      { p: "Como entrar em contato com o suporte?", r: "Pelo e-mail {{suporte.email}}. Atendimento: {{suporte.horario}}." },
+      { p: "O que é o Quilling?", r: "É uma arte artesanal delicada que utiliza tirinhas de papel enroladas e modeladas à mão para criar flores, borboletas, pavões, mandalas e quadros tridimensionais cheios de relevo." },
+      { p: "Preciso saber desenhar ou ter experiência com artesanato?", r: "Não! Você não precisa saber desenhar. O treinamento ensina desde como segurar o enrolador até a montagem completa, e você ainda conta com moldes prontos para guiar suas peças." },
+      { p: "Os materiais são caros ou difíceis de encontrar?", r: "Não. O Quilling tem um dos menores investimentos iniciais do artesanato. Você precisa basicamente de tirinhas de papel, cola branca e um enrolador simples. No Guia de Fornecedores mostramos onde comprar." },
+      { p: "Consigo acompanhar as aulas pelo celular?", r: "Sim! Você pode assistir pelo celular, tablet ou computador, no seu ritmo, pausando e revendo sempre que quiser." },
+      { p: "Qual a diferença entre o Plano Essencial e o Plano Completo?", r: "O Plano Essencial (R$ 10,00) traz os primeiros passos, os segredos das espirais e o guia de materiais. O Plano Completo (R$ 35,90) inclui todos os 7 módulos (flores, animais, quadros personalizados, acabamento e vendas) mais todos os 5 bônus." },
+      { p: "Posso fazer as peças para vender?", r: "Sim! Todas as peças que você produzir com os moldes e técnicas do curso podem ser usadas para decorar, presentear ou vender sob encomenda. Resultados financeiros dependem de prática, qualidade e divulgação." },
+      { p: "Como funciona a garantia de 7 dias?", r: "Você tem 7 dias corridos após a compra para testar o conteúdo. Se não ficar satisfeita por qualquer motivo, pode solicitar o reembolso integral." },
+      { p: "Como recebo o acesso após a compra?", r: "Assim que o pagamento é confirmado, você recebe um e-mail com o link e as instruções para acessar todas as aulas e materiais." },
     ],
   },
-  // Usado na pergunta sobre videoaulas (descreva o formato real das aulas).
-  entregaFormato: "", // ex.: "Sim. As aulas são em vídeo, gravadas em close nas mãos, com materiais em PDF."
+  entregaFormato: "Sim. As aulas são em vídeo passo a passo, acompanhadas de moldes e guias em PDF.",
 
   /* 17. CHAMADA FINAL */
   ctaFinal: {
-    titulo: "Sua primeira peça em Bordado Russo começa com um [[ouro]]simples ponto![[/ouro]]",
-    subtitulo: "Aprenda uma técnica cheia de possibilidades e descubra o prazer de criar decorações com suas próprias mãos.",
-    botao: "Sim! Quero aprender Bordado Russo",
-    imagem: FOTO("cta-final", "Quadro de rosas em Punch Needle sobre fundo vinho"),
+    titulo: "Sua primeira obra de arte começa com uma [[ouro]]simples tirinha de papel![[/ouro]]",
+    subtitulo: "Permita-se viver momentos de paz, criatividade e realização pessoal criando peças encantadoras em Quilling.",
+    botao: "QUERO APRENDER QUILLING",
+    imagem: FOTO("cta-final", "Mulher madura sorridente segurando quadro colorido de flores e borboletas em Quilling feito à mão"),
   },
 
   /* 18. RODAPÉ */
   rodape: {
     avisoResultados:
-      "As imagens identificadas como ilustrativas representam possibilidades da técnica. Os resultados individuais dependem da prática e dedicação de cada pessoa. Nenhuma informação desta página representa promessa de renda.",
+      "As imagens apresentadas ilustram possibilidades da técnica de Quilling. Os resultados individuais dependem da prática e dedicação de cada pessoa. Nenhuma informação desta página representa promessa de renda.",
     avisoMeta:
       "Este site não é afiliado ao Facebook, Instagram ou à Meta Platforms, Inc.",
   },
